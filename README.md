@@ -185,3 +185,25 @@ the waterproofing solves, and what you want to do with it.]*
 - Code and documentation: MIT — see `LICENSE`.
 - Hardware design files: CERN Open Hardware Licence v2, Strongly Reciprocal
   (CERN-OHL-S v2) — see `LICENSE-HARDWARE`.
+
+---
+
+## Build history
+
+Dated milestones from my build notes:
+
+| Date | What happened |
+|---|---|
+| Jun 14–16, 2026 | Fitting parts: FPV antenna SMA gap, M3 bolts through 3 mm PETG/PCTG, ESC power-on checklist, waterproofing the brushless motors |
+| Jun 28, 2026 | Pre-power-on checks of the ESC wiring |
+| Jul 9–10, 2026 | ESP32 → ESC motor control working on the bench ([ESP32-BLE-ESC-Motor-Control](https://github.com/whosthedoctor/ESP32-BLE-ESC-Motor-Control)) |
+| Aug 1–3, 2026 | ESC short/smoke. Motors survived, ESC replaced with a SpeedyBee BLS55A. Parts list re-checked |
+| Sep 2026 | Betaflight ESC configuration, then an ESP-NOW flight-controller experiment (Sep 24) |
+| Oct 3, 2026 | First test flight failed: it barely left the ground |
+| Oct 5, 2026 | Reprinted frame parts |
+| Oct 17, 2026 | Second test flight: tethered hover with motor output capped around 50%. Blackbox logs used for tuning |
+| Oct 18–19, 2026 | Waterproofing the electronics (see [Waterproofing-a-Drone-for-Stardance](https://github.com/whosthedoctor/Waterproofing-a-Drone-for-Stardance)). PET-CF print settings for the arms |
+| Nov 26, 2026 | Camera and goggle antennas broke (see JOURNAL.md) |
+| Nov 27, 2026 | Frame in PET-CF. All electronics conformal-coated, umbrella-style cover on the stack |
+
+**Status: WIP.** It's built and hovers, and tuning is still going.
