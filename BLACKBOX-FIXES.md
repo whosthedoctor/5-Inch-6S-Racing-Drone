@@ -37,19 +37,15 @@ Betaflight motor numbers (Quad X, seen from above): **1 = rear right, 2 = front 
 ## Step 3: Failsafe + more headroom (desk, props off)
 
 1. **Failsafe** tab → Stage 2 = **Drop**. Arm with props off, switch the transmitter off: the motors must stop.
-2. **CLI** tab:
-   ```
-   set motor_output_limit = 70
-   save
-   ```
-   Leave the 70% throttle limit as it is for now.
+2. **CLI** tab: paste the **First-flight settings** block from [TUNING.md](TUNING.md) (failsafe Drop, `angle_limit = 35`, `motor_output_limit = 50`, Actual rates 70 / 400 / 0.30 on all axes). Leave the 70% throttle limit as it is for now. Raise the output limit to 70 only after a clean first hover.
+3. **Modes** tab: Angle on AUX1, same range as Arm.
 
 ## Step 4: Untethered test flight
 
 1. **Blackbox** tab → **Erase flash** first, so the new log has room. Old logs are already saved in Claude and your Downloads.
-2. Open field, calm day, no tether. **Hover low for 20 s, then land.**
+2. After simulator practice: open field, calm day, no tether, line of sight, no goggles. **Hover at knee height for about 10 s, then land.**
 3. Touch every motor. Warm is OK, too hot to hold is not. Check that nothing is loose.
-4. If it was clean, fly again: gentle throttle up/down, small rolls and pitches, 30–60 s.
+4. If it was clean, set `motor_output_limit = 70` and fly again: gentle throttle up/down, small rolls and pitches, 30–60 s.
 5. Blackbox tab → **Save flash to file** and send it to me.
 
 That log shows whether steps 1–2 worked and whether the slow wobble was the tether.
