@@ -9,6 +9,35 @@ A printed PET-CF frame flexes more than a carbon frame, so its resonance is lowe
 
 Before starting, tighten every Kevlar cord and bolt. **Retune after reprinting an arm or re-tensioning a cord**, because that moves the frame's resonance.
 
+## First-flight settings (Dec 26, 2026)
+
+You've never flown FPV, so the first flights use gentler settings. Paste in the **CLI** tab:
+
+```
+set failsafe_procedure = DROP
+set angle_limit = 35
+set motor_output_limit = 50
+set rates_type = ACTUAL
+set roll_rc_rate = 7
+set pitch_rc_rate = 7
+set yaw_rc_rate = 7
+set roll_srate = 40
+set pitch_srate = 40
+set yaw_srate = 40
+set roll_expo = 30
+set pitch_expo = 30
+set yaw_expo = 30
+save
+```
+
+- **Failsafe Drop:** if the link is lost, the motors cut.
+- **angle_limit 35:** Angle mode tilts 35° at most (default 60°).
+- **motor_output_limit 50:** stays at 50 until a clean hover. Then 70, then 100 after a clean untethered flight.
+- **Rates (Actual), all axes centre 70°/s, max 400°/s, expo 0.30.** The October logs had yaw at centre 600 / max 670, far too twitchy. Use the same rates in the simulator.
+- **Modes** tab: put **Angle** on AUX1 with the same range as Arm, so it's always in Angle when armed.
+
+Run `diff all` first and check nothing changed since the October logs.
+
 ## Step 0: Check the ESC firmware
 1. Quit Betaflight Configurator. Only one program can use the USB port at a time.
 2. Plug the flight controller into the computer with USB, **then plug in the battery**. The ESCs don't power on from USB.
@@ -27,19 +56,19 @@ If Read Settings gets no response, the battery usually isn't plugged in or Betaf
    set dshot_bidir = ON
    set motor_poles = 14
    set debug_mode = GYRO_SCALED
-   set motor_output_limit = 70
+   set motor_output_limit = 50
    save
    ```
-   `motor_output_limit` was ~50% for the tethered hovers. Go to 70 first, and to 100 only after a clean untethered flight.
+   `motor_output_limit` stays at 50 for the first flights. Go to 70 after a clean hover, and to 100 only after a clean untethered flight.
 4. **Check the RPM readout:** in the **Motors** tab, enable motor control and nudge each slider up a little. Each motor should show an RPM and an error % close to 0 (under ~1%). No RPM means the Bluejay flash or `dshot_bidir` didn't take.
 5. **Blackbox** tab: Onboard Flash (or SD card), rate **1/2**, erase the flash.
 6. **Failsafe** tab: set Stage 2 to **Drop**. Arm with the props off, turn off the transmitter, and check that the motors stop.
 
 ## Building up to the tuning flights
 The last untethered flight was the Sep 29 vibration flyaway, so build up to it:
-1. Open field, no tether: **hover low for 20 s, then land.** Check that the motors aren't hot and nothing came loose.
+1. Practise in the simulator first (Angle mode, 30 s hovers, disarm reflex). Then open field, no tether, line of sight, no goggles: **hover at knee height for about 10 s, then land.** Check that the motors aren't hot and nothing came loose.
 2. Next flight: small throttle punches and gentle rolls.
-3. If it's clean, set `motor_output_limit = 100` and move on.
+3. If it's clean, set `motor_output_limit = 70`, then 100 after another clean flight, and move on.
 
 ## Session 2: Find the frame's noise
 1. Fly 60 s: hover for 5 s, slowly raise the throttle from low to full and back down 3 times, then a few rolls and flips. Land.
