@@ -27,6 +27,8 @@ Deadzone 3200 (about 10% of travel). The joysticks are mounted upside down, whic
 
 PlatformIO: open this folder, then Upload (or `pio run -t upload`). Close the Serial Monitor first.
 
+`platformio.ini` pins Arduino core **3.1.1** (pioarduino 53.03.11), which is the core the original V3 firmware was built on. A build on the unpinned core (Arduino 4.0) compiled, but drone mode didn't link to the receiver (Dec 30, 2026). The original V3 did link. Drone mode on the 3.1.1 build hasn't been tested on hardware yet.
+
 ## Restoring the old firmware
 
 Back up before flashing anything new:
