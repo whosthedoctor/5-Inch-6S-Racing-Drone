@@ -121,11 +121,11 @@ typedef struct __attribute__((packed)) {
   int16_t pitch;
   int16_t yaw;
   int16_t throttle;
-  uint8_t armSwitch;
-  uint8_t calibrateRequest;
   int16_t aux[14];           // Added: 14 AUX channels, populated with -32767/32767
   uint32_t seq;
 } StickPacket;
+// Must match the receiver's StickPacket exactly: it drops any packet that isn't 40 bytes.
+static_assert(sizeof(StickPacket) == 40, "StickPacket must match the receiver (40 bytes)");
 
 StickPacket packet;
 uint32_t seqCounter = 0;
@@ -427,8 +427,6 @@ void loop() {
     packet.aux[i] = auxState[i] ? 32767 : -32767;
   }
 
-  packet.armSwitch = armState ? 1 : 0;
-  packet.calibrateRequest = calibrateFlag ? 1 : 0;
   packet.seq = seqCounter++;
 
   esp_now_send(FC_MAC, (uint8_t *)&packet, sizeof(packet));
